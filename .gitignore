@@ -1,0 +1,19 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+*.dll
+*.exe
+*.log
+
+# 完全忽略所有IDE配置
+.idea/*
+*.user
+*.DotSettings*
+RaidRecord-ImageHosting/
+SummaryForSPTEFT/
+
+# Blazor模板 / 测试
+BlazorTemplate
