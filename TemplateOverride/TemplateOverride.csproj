@@ -32,7 +32,7 @@
         <ModsDirectoryPath>user\mods\$(AssemblyName)\</ModsDirectoryPath>
     </PropertyGroup>
 
-    <!--  项目构建后, 把输出目录下的RaidRecord.dll和db文件夹全部复制到
+    <!--  项目构建后, 把输出目录下的TemplateOverride.dll和db文件夹全部复制到
       "输出目录\SPT\user\mods\$(AssemblyName)"文件夹下
       然后分别压缩SPT文件夹为"$(AssemblyName)-$(Version).zip"和"$(AssemblyName)-$(Version).7z"
       -->

@@ -1,0 +1,100 @@
+@page "/TemplateOverride/Setting"
+@using System.Diagnostics
+@using TemplateOverride.Core
+@using TemplateOverride.WebUI.Layouts
+@using Color = MudBlazor.Color
+
+@inject ModLogger ModLogger
+
+<MainLayout/>
+
+<MudPaper>
+    <MudText Typo="Typo.h4">配置</MudText>
+    <MudStack>
+        @* 本地化语言 *@
+        <MudSelect @bind-Value="Local"
+                   Style="width: auto"
+                   Label="选择可用语言"
+                   AdornmentColor="Color.Secondary">
+            @foreach (string lang in (ReadOnlySpan<string>)["ch", "en"])
+            {
+                <MudSelectItem Value="@lang">@lang</MudSelectItem>
+            }
+        </MudSelect>
+        @* 深色模式 *@
+        <MudSwitch @bind-Value="DarkMode" Label="是否为暗色模式" Color="Color.Info"/>
+    </MudStack>
+    
+    <MudStack Row="true">
+        <MudButton OnClick="@(() => OnSaveConfig())">保存配置修改</MudButton>
+        <MudButton OnClick="@(() => CancelSaveConfig())">取消配置修改</MudButton>
+        <MudTooltip Text="跳转去模组Release页面">
+            <MudButton OnClick="@(() => CheckUpdate())">检查更新</MudButton>
+        </MudTooltip>
+    </MudStack>
+</MudPaper>
+
+@code {
+    string? _local;
+
+    protected string? Local
+    {
+        get => _local;
+        set
+        {
+            if (string.IsNullOrEmpty(value)
+                || (value != "ch" && value != "en")) return;
+            _local = value;
+        }
+    }
+    
+    protected bool DarkMode { get; set; }
+    
+    private void OnSaveConfig()
+    {
+        if (!string.IsNullOrEmpty(_local) && _local.Length == 2)
+        {
+            Task.Run(() => {
+                ModLogger.Config.Local = _local;
+            });
+        }
+        ModLogger.Config.DarkMode = DarkMode;
+    }
+
+    private void CancelSaveConfig()
+    {
+        _local = ModLogger.Config.Local;
+        DarkMode = ModLogger.Config.DarkMode;
+    }
+
+    protected override void OnInitialized()
+    {
+        _local = ModLogger.Config.Local;
+        DarkMode = ModLogger.Config.DarkMode;
+    }
+    
+    protected void CheckUpdate()
+    {
+        const string url = "https://forge.sp-tarkov.com/mod/2341/raidrecord#versions";
+
+        try
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = url,
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                ModLogger.Error($"无法打开浏览器：{ex.Message}");
+            }
+        }
+        catch (Exception ex)
+        {
+            ModLogger.Error($"无法打开URL: {ex.Message}");
+        }
+    }
+}

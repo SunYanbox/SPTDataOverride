@@ -1,0 +1,17 @@
+@page "/TemplateOverride"
+@using TemplateOverride.Core
+@using TemplateOverride.WebUI.Layouts
+
+@inject BackupService BackupService
+@inject OverrideService OverrideService
+
+<MainLayout />
+
+<MudText>@($"已备份{BackupService.Backups.Count}条数据")</MudText>
+
+<MudText>@($"已加载{OverrideService.Override.Count(x => x.Value is not null)}条覆盖数据")</MudText>
+
+
+@code {
+    
+}
